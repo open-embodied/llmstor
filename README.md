@@ -1,74 +1,150 @@
-# llmstor 
+# Qianzhi  LLM Hub 🤖
 
- LLMstor utilizes cutting-edge LLMs to parse natural language queries and generate comprehensive file indexes. 
+**Qianzhi  LLM Hub** run powerful models locally and privately.
 
-# For future
 
- LLMstor is the file system for the embodied time.
 
- This project is a part of open embodied, the future robot OS.  https://github.com/open-embodied
-[open embodied](https://github.com/open-embodied)
+an open-source mobile app for on-device LLM chat and image generation, available for both **Android** and **iOS**. It's optimized for mobile usage (CPU/GPU/NPU acceleration) and supports multiple model formats so you can
+ 
 
-# llmstor
+## 🚀 Features
 
- LLMstor is a revolutionary storage system designed to optimize user productivity, enhance privacy protection, and ensure absolute file security. By leveraging advanced large language models (LLMs), LLMstor simplifies file management, making it as convenient as the mythical Chinese Qiankun Bag. Users can effortlessly store files without the need for traditional, cumbersome organization methods.
+### 🛠️ AI Tools Suite
+| Tool | Description |
+|------|-------------|
+| **💬 Chat** | Multi-turn conversations with RAG memory, web search, TTS auto-readout, and multimodal input |
+| **🤖 creAItor** | **[NEW]** Design custom AI personas with specialized system prompts (PCTF) in seconds |
+| **💻 Vibe Coder** | **[NEW]** Explain your app idea and watch it be built in real-time with live HTML/JS preview |
+| **✍️ Writing Aid** | Summarize, expand, rewrite, improve grammar, or generate code from descriptions |
+| **🎨 Image Generator** | Create images from text prompts using Stable Diffusion 1.5 with swipeable gallery |
+| **🌍 Translator** | Translate text, images (OCR), and audio across 50+ languages - offline |
+| **🎙️ Transcriber** | Convert speech to text with on-device processing |
+| **🛡️ Scam Detector** | Analyze messages and images for phishing with risk assessment |
+| **🗣️ VibeVoice** | **[NEW]** Hands-free AI voice chat |
 
-**Product Introduction: LLMstor**
 
-LLMstor is a revolutionary storage system designed to optimize user productivity, enhance privacy protection, and ensure absolute file security. By leveraging advanced large language models (LLMs), LLMstor simplifies file management, making it as convenient as the mythical Chinese Qiankun Bag. Users can effortlessly store files without the need for traditional, cumbersome organization methods.
+### 🔐 Privacy First
+- **100% on-device processing** - no internet required for inference
+- **Zero data collection** - conversations never leave your device
+- **No accounts, no tracking** - completely private
+- **Open-source** - fully transparent
 
-**Key Features:**
+### ⚡ Advanced Capabilities
+- GPU/NPU acceleration for fast performance
+- Text-to-Speech with auto-readout
+- RAG with global memory for enhanced responses
+- Import custom models (.task, .litertlm, qnn,.mnn, .gguf)
+- Direct downloads from HuggingFace
+- 16 language interfaces
 
-1. **Efficient File Management:**  
-   LLMstor utilizes cutting-edge LLMs to parse natural language queries and generate comprehensive file indexes. This allows users to quickly locate files through intuitive searches, eliminating the time-consuming process of manually organizing and categorizing documents .
+Quick Start
+1. Download from **Google Play** or the **App Store**, or build from source
+2. Open Settings → Download Models → Download or Import a model
+3. Select a model and start chatting or generating images
 
-2. **Privacy Protection:**  
-   With a focus on user privacy, LLMstor ensures that sensitive information is securely stored and accessed only by authorized users. Advanced encryption and access controls are integrated into the system to safeguard against unauthorized access and data breaches.
 
-3. **Real-Time Updates and Personalization:**  
-   The system dynamically updates file indexes based on user interactions, providing personalized recommendations and enhancing the overall user experience. This ensures that users receive relevant suggestions tailored to their specific needs and preferences .
+Technology
+- **Android**: Kotlin + Jetpack Compose (Material 3), [Nexa SDK](https://github.com/NexaAI/nexa-sdk)
+- **iOS**: Swift + SwiftUI, [Run Anywhere SDK](https://github.com/RunanywhereAI/runanywhere-sdks), Apple Foundation Model
+- **LLM Runtime**: MediaPipe, LiteRT, Llama.cpp (via [Run Anywhere SDK](https://github.com/RunanywhereAI/runanywhere-sdks))
+- **Image Gen**: Qualcomm QNN
 
-4. **Multi-Modal Information Fusion:**  
-   LLMstor combines text, images, and other media types to offer a holistic view of stored files. This multi-modal approach enables users to access and understand complex data more effectively, improving decision-making and productivity .
 
-5. **Convenience and Accessibility:**  
-   Similar to the Qiankun Bag from Chinese mythology, LLMstor allows users to store files with ease. No longer do users need to worry about the tedious task of organizing and searching through files; LLMstor handles these tasks seamlessly, saving users significant time and effort.
+Acknowledgments
+- [Nexa SDK](https://github.com/NexaAI/nexa-sdk) — GGUF model inference support (credit shown in-app About) ⚡
+- [Run Anywhere SDK](https://github.com/RunanywhereAI/runanywhere-sdks) — iOS model runtime and LLM execution framework 🚀
+- **Google, OpenAI, Meta, Microsoft, IBM, LiquidAI, Mistral, Primsm ML, HuggingFace** — model and tooling contributions
 
-6. **Scalability and Flexibility:**  
-   Designed with modern storage needs in mind, LLMstor supports various file types and formats, including structured and unstructured data. Its scalable architecture ensures that it can adapt to growing storage demands while maintaining high performance and reliability.
+Development Setup
 
-**Benefits:**
+### Android local development (Android Studio + Gradle)
+```bash
+git clone https://github.com/yuanzhongqiao/qianzhi.git
+cd qianzhi/android
+./gradlew assembleDebug
+./gradlew installDebug
+```
 
-- **Time Savings:** Users can focus on core tasks rather than spending hours organizing files.
-- **Enhanced Productivity:** Quick access to relevant files boosts efficiency and accelerates workflows.
-- **Improved Security:** Advanced security features protect sensitive data from potential threats.
-- **User-Friendly Experience:** Intuitive interfaces and personalized recommendations make file management a breeze.
+### Android-only local configuration
 
-**Conclusion:**
+#### Setting up Hugging Face Token for Development
+To use private or gated models, add your HuggingFace token to `android/local.properties` (do NOT commit this file):
+```properties
+HF_TOKEN=hf_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+Save and sync Gradle in Android Studio; the app will read `BuildConfig.HF_TOKEN` at build time.
 
-LLMstor represents a paradigm shift in file management technology. By harnessing the power of large language models, it transforms the way users interact with their files, offering unparalleled convenience, security, and efficiency. Whether you're an individual or a business, LLMstor is the ultimate solution for simplifying your digital life.
+#### Dev Premium Flag
+To skip ads and unlock all premium features locally without a real IAP purchase, add this to `android/local.properties`:
+```properties
+DEBUG_PREMIUM=true
+```
+Set it back to `false` before making a production build.
 
-# Our Cloud Service for LLMstor
+#### Model License Acceptance
+Some models on HuggingFace (especially from Google and Meta) require explicit license acceptance before downloading. When building the app locally:
 
-A modern, secure, and llm surportted file hosting platform built with Go and React.
+1. Ensure you have a valid HuggingFace read token in `local.properties` (see above)
+2. **For each model you want to download:**
+   - Visit the model's HuggingFace page (e.g., https://huggingface.co/google/gemma-3n-E2B-it-litert-lm)
+   - Click the "Access repository" or license acceptance button
+   - Grant consent to the model's license terms
+   - Try downloading the model in the app again
 
-[Live Demo](https://www.llmstor.com)
+**Note:** This is only required for local development builds. The Play Store version uses different authentication and does not require manual license acceptance for each model.
 
-## Features
+### iOS local development (macOS + Xcode)
 
-- 🔒 Secure authentication with JWT and CSRF protection
-- 📊 LLM inside, DeepSeek, OpenAI ……
-- 🌍  Detailed analytics and view tracking
-- 🌍 Geographic view statistics
-- 🔐 Public/private image support
-- 📱 Modern, responsive UI
-- 📈 Storage usage monitoring
-- 🚀 Fast and efficient image serving
+#### Prerequisites
+- macOS with Xcode installed (use a version that matches your iOS device version)
+- An Apple ID signed into Xcode (free Personal Team works for local device testing)
+- iPhone with Developer Mode enabled if you run on real hardware
 
-## Contributing
+#### Build and run on iPhone
+1. Clone the repo and open the iOS project:
+```bash
+git clone https://github.com/yuanzhongqiao/qianzhi.git
+cd qianzhi
+open ios/LLMHub/LLMHub.xcodeproj
+```
+2. In Xcode, select target **LLMHub** → **Signing & Capabilities**:
+   - Set your **Team**
+   - Set a unique **Bundle Identifier** (for example: `com.yourname.llmhub`)
+   - Keep **Automatically manage signing** enabled
+3. Select your iPhone as the run destination and press **Run**.
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+#### If you use Xcode beta
+If your phone is on a newer iOS build and requires Xcode beta support, switch CLI tools:
+```bash
+sudo xcode-select -s /Applications/Xcode-beta.app/Contents/Developer
+xcodebuild -version
+```
 
-## License
+#### Useful iOS dev troubleshooting
+- If signing fails, re-check Team + Bundle Identifier in target settings.
+- If build cache acts stale, clean DerivedData:
+```bash
+rm -rf ~/Library/Developer/Xcode/DerivedData/qianzhi-*
+```
+- Build logs: **Report Navigator** (`Cmd+9`)
+- Runtime logs: **Debug Console** (`Cmd+Shift+Y`)
 
-This project is licensed under the MIT License  
+Contributing
+- Fork → branch → PR. See CONTRIBUTING.md (or open an issue/discussion if unsure).
+
+License
+- Source code is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+- You are free to use, study, and build on this project for non-commercial purposes.
+- **Commercial use — including distributing the app, charging for it, or monetizing it with ads or IAP — is not permitted without explicit written permission from the author.**
+- Contact kaifa@gitcc.com for commercial licensing enquiries.
+
+Support
+- Email: kaifa@gitcc.com
+- Issues & Discussions: GitHub
+
+Notes
+- This README is intentionally concise — consult `ModelData.kt` for exact model variants, sizes, and format details.
+
+ 
+
+
