@@ -60,7 +60,10 @@ Development Setup
 
 ### Android local development (Android Studio + Gradle)
 ```bash
-git clone https://github.com/yuanzhongqiao/qianzhi.git
+git clone https://github.com/yuanzhongqiao/qianzhi.git  ---
+
+https://github.com/open-embodied/llmstor
+
 cd qianzhi/android
 ./gradlew assembleDebug
 ./gradlew installDebug
