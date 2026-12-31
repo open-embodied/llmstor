@@ -2,6 +2,7 @@
 
 **Qianzhi  LLM Hub** run powerful models locally and privately.
 
+[中文](https://github.com/open-embodied/llmstor/blob/main/readme-cn.md)
 
 
 an open-source mobile app for on-device LLM chat and image generation, available for both **Android** and **iOS**. It's optimized for mobile usage (CPU/GPU/NPU acceleration) and supports multiple model formats so you can
